@@ -4,89 +4,129 @@
     <meta charset="UTF-8">
     <title>Landing Page</title>
     <link href="dist/output.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
   </head>
   <body class="bg-gray-100 font-sans">
+    <div class="flex min-h-screen">
+      <!-- Sidebar  -->
+      <aside class="w-64 bg-white shadow-lg">
+        <div class="p-6 text-xl font-bold border-b">My Dashboard</div>
+        <nav class="p-4">
+          <ul class="space-y-2">
+            <li><a href="" class="block px-4 py-2 rounded hover:bg-gray-100">🏠Home</a></li>
+             <!-- Dropdown: Analytics -->
+            <li x-data="{ open: false }">
+              <button @click="open = !open" class="w-full flex items-center justify-between px-4 py-2 rounded hover:bg-gray-100 focus:outline-none">
+                📊 Analytics
+                <svg :class="open ? 'rotate-180' : ''" class="w-4 h-4 transform transition-transform duration-200" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
 
-  <div class="flex min-h-screen">
+              <!-- Submenu under Analytics -->
+              <ul x-show="open" x-transition class="ml-6 mt-2 space-y-1" x-cloak>
+                <li>
+                  <a href="#" class="block px-4 py-2 rounded hover:bg-gray-100">📈 Sales Report</a>
+                </li>
+                <li>
+                  <a href="#" class="block px-4 py-2 rounded hover:bg-gray-100">🛒 Order Summary</a>
+                </li>
+                <li>
+                  <a href="#" class="block px-4 py-2 rounded hover:bg-gray-100">👥 User Insights</a>
+                </li>
+              </ul>
+            </li>
+              <!-- Dropdown Menu under Settings -->
+            <li x-data="{ open: false }">
+              <button @click="open = !open" class="w-full flex items-center justify-between px-4 py-2 rounded hover:bg-gray-100 focus:outline-none">
+                ⚙️ Settings
+                <svg :class="open ? 'rotate-180' : ''" class="w-4 h-4 transform transition-transform duration-200" fill="none"
+                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
+                  <!-- Submenu -->
+              <ul x-show="open" x-transition class="ml-6 mt-2 space-y-1" x-cloak>
+                <li>
+                  <a href="#" class="block px-4 py-2 rounded hover:bg-gray-100">🔐 Profile</a>
+                </li>
+                <li>
+                  <a href="#" class="block px-4 py-2 rounded hover:bg-gray-100">👤 Account</a>
+                </li>
+                <li>
+                  <a href="#" class="block px-4 py-2 rounded hover:bg-gray-100">🚪 Logout</a>
+                </li>
+              </ul>
+            </li>
 
-    <!-- Sidebar -->
-    <aside class="w-64 bg-white shadow-lg">
-      <div class="p-6 text-xl font-bold border-b">My Dashboard</div>
-      <nav class="p-4">
-        <ul class="space-y-2">
-          <li><a href="#" class="block px-4 py-2 rounded hover:bg-gray-100">🏠 Home</a></li>
-          <li><a href="#" class="block px-4 py-2 rounded hover:bg-gray-100">📊 Analytics</a></li>
-          <li><a href="#" class="block px-4 py-2 rounded hover:bg-gray-100">⚙️ Settings</a></li>
-        </ul>
-      </nav>
-    </aside>
 
-    <!-- Main content -->
-    <main class="flex-1 p-6">
+          </ul>
+        </nav>
+      </aside>
+      <!-- Main Content  -->
+        <main class="flex-1 p-6">
+          <!-- Header  -->
+           <header class="mb-6">
+            <h1 class="text-2xl font-semibold text-gray-800">Welcome, John</h1>
+            <p class="text-gray-500">Here's your Dashboard overview</p>
+           </header>
+          <!-- State Card  -->
+           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white p-4 rounded shadow">
+              <p class="text-sm text-gray-500">Users</p>
+              <p class="text-2xl font-bold">1,204</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow">
+              <p class="text-sm text-gray-500">Sales</p>
+              <p class="text-2xl font-bold">$32,500</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow">
+              <p class="text-sm text-gray-500">Order</p>
+              <p class="text-2xl font-bold">398</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow">
+              <p class="text-sm text-gray-500">Revenue</p>
+              <p class="text-2xl font-bold">$12,320</p>
+            </div>            
+           </div>
+          <!-- Table Section  -->
+           <div class="bg-white rounded shadow">
+            <h2 class="text-lg font-semibold mb-4">Recent oders</h2>
+            <table class="min-w-full text-sm">
+              <thead>
+                <tr class="border-b">
+                  <th class="text-left py-2">Order ID</th>
+                  <th class="text-left py-2">Customer</th>
+                  <th class="text-left py-2">Amount</th>
+                  <th class="text-left py-2">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#00123</td>
+                  <td>John Doe</td>
+                  <td>$120</td>
+                  <td><span class="text-green-500">Completed</span></td>
+                </tr>
+                <tr>
+                  <td>#00123</td>
+                  <td>John Doe</td>
+                  <td>$120</td>
+                  <td><span class="text-Yellow-500">Completed</span></td>
+                </tr>
+                <tr>
+                  <td>#00123</td>
+                  <td>John Doe</td>
+                  <td>$120</td>
+                  <td><span class="text-red-500">Completed</span></td>
+                </tr>
 
-      <!-- Header -->
-      <header class="mb-6">
-        <h1 class="text-2xl font-semibold text-gray-800">Welcome, Nasir </h1>
-        <p class="text-gray-500">Here's your dashboard overview</p>
-      </header>
-
-      <!-- Stats Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <div class="bg-white p-4 rounded shadow">
-          <p class="text-sm text-gray-500">Users</p>
-          <p class="text-2xl font-bold">1,204</p>
-        </div>
-        <div class="bg-white p-4 rounded shadow">
-          <p class="text-sm text-gray-500">Sales</p>
-          <p class="text-2xl font-bold">$32,500</p>
-        </div>
-        <div class="bg-white p-4 rounded shadow">
-          <p class="text-sm text-gray-500">Orders</p>
-          <p class="text-2xl font-bold">398</p>
-        </div>
-        <div class="bg-white p-4 rounded shadow">
-          <p class="text-sm text-gray-500">Revenue</p>
-          <p class="text-2xl font-bold">$12,320</p>
-        </div>
-      </div>
-
-      <!-- Table Section -->
-      <div class="bg-white rounded shadow p-4">
-        <h2 class="text-lg font-semibold mb-4">Recent Orders</h2>
-        <table class="min-w-full text-sm">
-          <thead>
-            <tr class="border-b">
-              <th class="text-left py-2">Order ID</th>
-              <th class="text-left py-2">Customer</th>
-              <th class="text-left py-2">Amount</th>
-              <th class="text-left py-2">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="border-b hover:bg-gray-50">
-              <td>#00123</td>
-              <td>John Doe</td>
-              <td>$120</td>
-              <td><span class="text-green-500">Completed</span></td>
-            </tr>
-            <tr class="border-b hover:bg-gray-50">
-              <td>#00124</td>
-              <td>Jane Smith</td>
-              <td>$90</td>
-              <td><span class="text-yellow-500">Pending</span></td>
-            </tr>
-            <tr class="hover:bg-gray-50">
-              <td>#00125</td>
-              <td>Mike Ross</td>
-              <td>$240</td>
-              <td><span class="text-red-500">Cancelled</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-    </main>
-  </div>
+              </tbody>
+            </table>
+           </div>
+        </main>
+    </div>
 
 
 
