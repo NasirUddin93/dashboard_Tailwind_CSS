@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Landing Page</title>
+    <link href="dist/output.css" rel="stylesheet">
+  </head>
+  <body class="bg-gray-100 font-sans">
+
+  <div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-lg">
+      <div class="p-6 text-xl font-bold border-b">My Dashboard</div>
+      <nav class="p-4">
+        <ul class="space-y-2">
+          <li><a href="#" class="block px-4 py-2 rounded hover:bg-gray-100">🏠 Home</a></li>
+          <li><a href="#" class="block px-4 py-2 rounded hover:bg-gray-100">📊 Analytics</a></li>
+          <li><a href="#" class="block px-4 py-2 rounded hover:bg-gray-100">⚙️ Settings</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="flex-1 p-6">
+
+      <!-- Header -->
+      <header class="mb-6">
+        <h1 class="text-2xl font-semibold text-gray-800">Welcome, Nasir </h1>
+        <p class="text-gray-500">Here's your dashboard overview</p>
+      </header>
+
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white p-4 rounded shadow">
+          <p class="text-sm text-gray-500">Users</p>
+          <p class="text-2xl font-bold">1,204</p>
+        </div>
+        <div class="bg-white p-4 rounded shadow">
+          <p class="text-sm text-gray-500">Sales</p>
+          <p class="text-2xl font-bold">$32,500</p>
+        </div>
+        <div class="bg-white p-4 rounded shadow">
+          <p class="text-sm text-gray-500">Orders</p>
+          <p class="text-2xl font-bold">398</p>
+        </div>
+        <div class="bg-white p-4 rounded shadow">
+          <p class="text-sm text-gray-500">Revenue</p>
+          <p class="text-2xl font-bold">$12,320</p>
+        </div>
+      </div>
+
+      <!-- Table Section -->
+      <div class="bg-white rounded shadow p-4">
+        <h2 class="text-lg font-semibold mb-4">Recent Orders</h2>
+        <table class="min-w-full text-sm">
+          <thead>
+            <tr class="border-b">
+              <th class="text-left py-2">Order ID</th>
+              <th class="text-left py-2">Customer</th>
+              <th class="text-left py-2">Amount</th>
+              <th class="text-left py-2">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b hover:bg-gray-50">
+              <td>#00123</td>
+              <td>John Doe</td>
+              <td>$120</td>
+              <td><span class="text-green-500">Completed</span></td>
+            </tr>
+            <tr class="border-b hover:bg-gray-50">
+              <td>#00124</td>
+              <td>Jane Smith</td>
+              <td>$90</td>
+              <td><span class="text-yellow-500">Pending</span></td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td>#00125</td>
+              <td>Mike Ross</td>
+              <td>$240</td>
+              <td><span class="text-red-500">Cancelled</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+
+
+  </body>
+</html>
